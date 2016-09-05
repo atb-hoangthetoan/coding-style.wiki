@@ -270,6 +270,18 @@ $foo->bar(
 );
 ```
 
+### 4.7. Constant
+Constants của class phải được viết hoa toàn bộ và sử dụng gạch dưới ngăn cách giữa các từ. Ví dụ:
+
+```php
+<?php
+namespace Vendor\Model;
+
+class Foo {
+    const VERSION = '7.7';
+    const DATE_APPROVED = '2016-09-05';
+}
+```
 5. Control Structures
 ---------------------
 
