@@ -4,17 +4,17 @@ Hướng dẫn về Coding Style - Coding Style Guide
 Bộ quy tắc này dựa trên và mở rộng từ [PSR-1](http://www.php-fig.org/psr/psr-1/), basic coding standard
 
 ## Mục lục
-[Khái quát](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide/_edit#1-kh%C3%A1i-qu%C3%A1t)
+[Khái quát](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide#1-kh%C3%A1i-qu%C3%A1t)
 
-[Namespace và Use](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide/_edit#2-khai-b%C3%A1o-namespace-v%C3%A0-use)
+[Namespace và Use](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide#2-khai-b%C3%A1o-namespace-v%C3%A0-use)
 
-[Classes, Properties, Methods](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide/_edit#3-classes-properties-v%C3%A0-methods)
+[Classes, Properties, Methods](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide#3-classes-properties-v%C3%A0-methods)
 
-[Control Structures](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide/_edit#4-control-structures)
+[Control Structures](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide#4-control-structures)
 
-[Closures](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide/_edit#5-closures)
+[Closures](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide#5-closures)
 
-[Một số quy tắc khác](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide/_edit#6-m%E1%BB%99t-s%E1%BB%91-quy-t%E1%BA%AFc-kh%C3%A1c)
+[Một số quy tắc khác](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide#6-m%E1%BB%99t-s%E1%BB%91-quy-t%E1%BA%AFc-kh%C3%A1c)
 
 1. Khái quát
 ----------
