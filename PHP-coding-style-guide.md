@@ -1,5 +1,7 @@
 Hướng dẫn về Coding Style - Coding Style Guide
 ==================
+[tong the ](https://github.com/atb-hoangthetoan/coding-style/wiki/PHP-coding-style-guide#2-t%E1%BB%95ng-th%E1%BB%83)
+
 
 Bộ quy tắc này dựa trên và mở rộng từ [PSR-1](http://www.php-fig.org/psr/psr-1/), basic coding standard
 
