@@ -1,5 +1,3 @@
-Hướng dẫn về Coding Style - Coding Style Guide
-==================
 
 Bộ quy tắc này dựa trên và mở rộng từ [PSR-1](http://www.php-fig.org/psr/psr-1/), basic coding standard
 
