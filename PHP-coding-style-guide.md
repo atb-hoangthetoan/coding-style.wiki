@@ -47,7 +47,7 @@ Trong một file chỉ bao gồm code PHP thì không được viết tag đóng
 
 Không có hard limit về độ dài của một dòng.
 
-Soft limit của độ dài một dòng phải là 120 chữ. 
+Soft limit của độ dài một dòng phải là 120 chữ.
 
 Một dòng nên có không quá 80 chữ. Dòng mà dài quá 80 chữ thì nên chia nhỏ ra thành nhiều dòng với độ dài mỗi dòng
 không quá 80 chữ.
@@ -60,7 +60,7 @@ Không được phép có quá một statement trên một dòng.
 
 ### 2.4. Canh lề - Indenting
 
-Code không dùng tab, mà phải sử dụng 4 dấu cách làm indent. 
+Code không dùng tab, mà phải sử dụng 4 dấu cách làm indent.
 Chú ý, không nên sửa theo chuẩn này đối với những file cũ của người khác code.
 
 ### 2.5. Keywords và True/False/Null
@@ -102,8 +102,6 @@ use OtherVendor\OtherPackage\BazClass;
 -----------------------------------
 
 ### 4.1. Extends và Implements
-
-Tên class phải được viết dưới dạng `StudlyCaps`.
 
 Từ khoá `extends` và `implements` phải được viết cùng dòng với tên class.
 
@@ -282,10 +280,9 @@ Những quy tắc chung khi viết Control Structures bao gồm:
 - Không được có một khoảng trắng trước dấu đóng ngoặc tròn
 - Phải có một khoảng trắng sau đấu đóng ngoặc tròn và trước dấu mở ngoặc nhọn
 - Phần thân của structure phải được indent một lần
-- Dấu đóng ngoặc nhọn phỉa được đặt trên một dòng mới sau phần thân
+- Dấu đóng ngoặc nhọn phải được đặt trên một dòng mới sau phần thân
 
-Phần thân của mỗi structure phải được đặt trong dấu đóng mở ngoặc kép. Điều này sẽ làm tiêu chuẩn hoá cách viết structures,
-và làm giảm thiểu việc phát sinh ra lỗi khi mà có những dòng mới được thêm vào phần thân.
+Phần thân của mỗi structure phải được đặt trong dấu đóng mở ngoặc kép.
 
 ### 5.1. `if`, `elseif`, `else`
 
@@ -310,7 +307,6 @@ Chú ý, tránh sử dụng cấu trúc if else lồng nhau quá nhiều.
 ### 5.2. `switch`, `case`
 
 Một `switch` structure được viết như sau.
-Hãy chú ý đến vị trí của dấu ngoặc tròn, khoảng trắng và dấu ngoặc nhọn.
 Phần `case` phải được indent một lần so với `switch`, và `break` keyword (hay các keyword ngắt khác) phải được indent giống
 với phần thân của `case`.
 Phải có một comment kiểu như `// no break` nếu phần thân của `case` không trống, và được cố tình cho qua (không có break)
@@ -339,7 +335,6 @@ switch ($expr) {
 ### 5.3. `while`, `do while`
 
 Một câu lệnh `while` được viết như sau.
-Hãy chú ý vào vị trí của dấu ngoặc tròn, khoảng trắng và dấu ngoặc nhọn.
 
 ```php
 <?php
@@ -360,9 +355,6 @@ do {
 
 ### 5.4. `for`
 
-Một câu lệnh `for` được viết như sau.
-Hãy chú ý vào vị trí của dấu chấm phẩy, dấu ngoặc tròn, khoảng trắng và dấu ngoặc nhọn.
-
 ```php
 <?php
 for ($i = 0; $i < 10; $i++) {
@@ -372,9 +364,6 @@ for ($i = 0; $i < 10; $i++) {
 
 ### 5.5. `foreach`
 
-Một câu lệnh `foreach` được viết như sau.
-Hãy chú ý vào vị trí của `=>`, dấu ngoặc tròn, khoảng trắng và dấu ngoặc nhọn.
-
 ```php
 <?php
 foreach ($iterable as $key => $value) {
@@ -383,9 +372,6 @@ foreach ($iterable as $key => $value) {
 ```
 
 ### 5.6. `try`, `catch`
-
-Một block `try catch` được viết như sau.
-Hãy chú ý vào vị trí của dấu ngoặc tròn, khoảng trắng và dấu ngoặc nhọn.
 
 ```php
 <?php
@@ -509,16 +495,16 @@ $foo->bar(
 ```php
 <?php
 AAFW::import('jp.aainc.aafw.base.aafwPOSTActionBase');
-);
+
 ```
 - câu lệnh `if` dù chỉ có một dòng vẫn phải có dấu đóng mở ngoặc và xuống dòng. Ví dụ:
 
 ```php
 <?php
  if (true) {
-	return true;
+    return true;
  }
-);
+
 ```
 
 - các ký tự gán `=`, `=>` nên để thẳng hàng.
@@ -531,5 +517,8 @@ AAFW::import('jp.aainc.aafw.base.aafwPOSTActionBase');
        "count"    => $this->count,
        "has_next" => $has_next,
  ];
-);
+
 ```
+- các method phức tạp, khó hiểu nên bổ sung comment.
+
+- hạn chế sử dụng toán tử 3 ngôi `?:` mà nên thay bằng `if else`.
