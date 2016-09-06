@@ -7,8 +7,8 @@
 * **1**: _warning_
 * **2**: _error_
 
-## [Variables](https://github.com/atb-hoangthetoan/coding-style/wiki/Variables)  
-## [Legacy](https://github.com/atb-hoangthetoan/coding-style/wiki/Legacy)  
-## [Errors](https://github.com/atb-hoangthetoan/coding-style/wiki/Errors)
-## [Styles]()
+### [Variables](https://github.com/atb-hoangthetoan/coding-style/wiki/Variables)  
+### [Legacy](https://github.com/atb-hoangthetoan/coding-style/wiki/Legacy)  
+### [Errors](https://github.com/atb-hoangthetoan/coding-style/wiki/Errors)
+### [Styles]()
   
