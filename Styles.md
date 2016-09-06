@@ -219,15 +219,6 @@ function bar() {
 
 Phải có một dòng trống khi kết thúc file.  
 
-* **_incorrect_**  
-```javascript
-
-```  
-
-* **_correct_**  
-```javascript
-
-```  
 =============================
 
 ### indent: [2, 4]  
@@ -257,7 +248,7 @@ if (a) {
 ```  
 =============================
 
-### key-spacing: [1, { 'beforeColon': false, 'afterColon': true }]  
+### key-spacing: 1
 
 * **_incorrect_**  
 ```javascript
@@ -270,7 +261,7 @@ if (a) {
 ```  
 =============================
 
-### keyword-spacing: [1, { 'before': true, 'after': true}]  
+### keyword-spacing: 2  
 
 Phải có khoảng trắng phía sau mỗi `keyword`.  
 * **_incorrect_**  
@@ -299,16 +290,9 @@ if (foo) {
 
 ### max-len: [2, 120, 4]  
 
-Mỗi dòng được phép sử dụng tối đa 120 kí tự. 1 `tab` bằng 4 `spaces`.
-* **_incorrect_**  
-```javascript
+Mỗi dòng được phép sử dụng tối đa 120 kí tự.  
+ 1 `tab` bằng 4 `spaces`.
 
-```  
-
-* **_correct_**  
-```javascript
-
-```  
 =============================
 
 ### max-statements-per-line: [2, { 'max': 1 }]  
