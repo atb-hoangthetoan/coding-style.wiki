@@ -195,9 +195,131 @@ function fact(n) {
     return n * fact(n - 1);
 }
 ```  
+#### no-use-before-define: 2  
+
+Không được sử dụng các hàm, biến khi chưa định nghĩa.  
+
+* incorrect  
+```javascript
+ alert(a);
+var a = 10;
+
+f();
+function f() {}
+
+function g() {
+    return b;
+}
+var b = 1;
+
+// With blockBindings: true
+{
+    alert(c);
+    let c = 1;
+}
+```  
+
+* correct  
+```javascript
+var a;
+a = 10;
+alert(a);
+
+function f() {}
+f(1);
+
+var b = 1;
+function g() {
+    return b;
+}
+
+// With blockBindings: true
+{
+    let C;
+    c++;
+}
+```  
 
 ## Legacy  
+#### comma-dangle: 2  
 
+Không được có dấu phẩy ở giá trị cuối cùng trong các `object`, `array`.  
+
+* incorrect
+```javascript
+var foo = {
+    bar: "baz",
+    qux: "quux",
+};
+
+var arr = [1,2,];
+
+foo({
+  bar: "baz",
+  qux: "quux",
+});
+```   
+
+* correct  
+```javascript
+var foo = {
+    bar: "baz",
+    qux: "quux"
+};
+
+var arr = [1,2];
+
+foo({
+  bar: "baz",
+  qux: "quux"
+});
+``` 
+
+#### no-bitwise: 2
+Không được sử dụng các phép toán trên bit `bitwise` như `&`, `|`, `<<`, `>>`. Nên thay bằng `&&`, `||`, `<`, `>`.  
+
+* incorrect  
+```javascript
+var x = y | z;
+
+var x = y & z;
+
+var x = y ^ z;
+
+var x = ~ z;
+
+var x = y << z;
+
+var x = y >> z;
+
+var x = y >>> z;
+
+x |= y;
+
+x &= y;
+
+x ^= y;
+
+x <<= y;
+
+x >>= y;
+
+x >>>= y;
+```  
+* correct  
+```javascript
+var x = y || z;
+
+var x = y && z;
+
+var x = y > z;
+
+var x = y < z;
+
+x += y;
+```  
 ## Errors  
+```javascript
 
+```  
 ## Styles  
