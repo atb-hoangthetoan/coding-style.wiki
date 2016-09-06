@@ -1,4 +1,11 @@
-Bộ quy tắc này được viết dựa trên [Eslint5](http://eslint.org/docs/rules/)  
+#### Bộ quy tắc này được viết dựa trên [Eslint5](http://eslint.org/docs/rules/).  
+  
+#### Các tham số 0, 1, 2 dùng để config tool ESlint.  
+
+#### Ý nghĩa của các tham số:  
+* **0**: _ignore_
+* **1**: _warning_
+* **2**: _error_
 
 ## Mục lục
 
