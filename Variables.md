@@ -1,4 +1,4 @@
-#### init-declarations: 1
+### init-declarations: 1
 Nên gán luôn giá trị lúc khởi tạo các biến trừ một số trường hợp bắt buộc.  
 
 ```javascript
@@ -8,8 +8,8 @@ function foo() {
     const qux = 3;
 }
 ```  
-
-#### no-catch-shadow: 2
+===================================
+### no-catch-shadow: 2
 Không được đặt tên biến trong `catch` trùng với tên biến hoặc tên hàm đã tồn tại.  
 
 * **_incorrect_**
@@ -51,17 +51,21 @@ try {
 
 }
 ```  
-#### no-delete-var: 1  
+==============================
+### no-delete-var: 1  
 Không nên sử dụng lệnh `delete` để xóa 1 biến.  
+
+* **_warning_**
 ```javascript
 var x;
 delete x;
 ```  
+===============================  
 
-#### no-self-assign: 2  
+### no-self-assign: 2  
 Không được gán một biến với chính nó.
 
-*  **__incorrect__**
+*  **_incorrect_**
 ```javascript
 foo = foo;
 [a, b] = [a, b];
@@ -69,11 +73,12 @@ foo = foo;
 ({a, b} = {a, x});
 ```
 
-#### no-shadow-restricted-names: 2
+=============================
+### no-shadow-restricted-names: 2
 
 Không được đặt tên hàm hoặc tên biến trùng với `keyword`.  
 
-* **__incorrect__**
+* **_incorrect_**
 
 ```javascript
 function NaN(){}
@@ -85,11 +90,12 @@ var undefined;
 try {} catch(eval){}
 ```  
 
-#### no-shadow: 2
+===========================
+### no-shadow: 2
 
 Không được đặt các tên biến ở `local` trùng với tên các hàm, biến ở `global`  
 
-* incorrect
+* **_incorrect_**
 ```javascript
 var a = 3;
 function b() {
@@ -110,18 +116,20 @@ if (true) {
 }
 ``` 
 
-#### no-undef-init: 1
+==========================
+### no-undef-init: 1
 
 Không cần thiết phải gán giá trị lúc khởi tạo cho biến là `undifined`  
 
-* warning  
+* **_warning_**  
 
 ```javascript
 var foo = undefined;
 let bar = undefined;
 ``` 
 
-#### no-undefined: 2  
+========================
+### no-undefined: 2  
 
 Không được đặt tên biến là `undefined`.  
 
@@ -129,7 +137,7 @@ Nếu muốn kiểm tra kiểu của biến là `undefined` thì nên sử dụn
 
 Sử dụng `void` để khởi tạo giá trị cho `undefined` nếu cần thiết.  
 
-* incorrect  
+* **_incorrect_**  
 
 ```javascript
 var foo = undefined;
@@ -145,7 +153,7 @@ function foo(undefined) {
 }
 ```   
 
-* correct  
+* **_correct_**  
 ```javascript
 var foo = void 0;
 
@@ -158,11 +166,12 @@ if (typeof foo === "undefined") {
 global.undefined = "foo";
 ```  
 
-#### no-unused-var: 2  
+===============================
+### no-unused-var: 2  
 
 Không được tồn tại các biến, hàm, tham số không được dùng đến trong code.  
 
-* incorrect  
+* **_incorrect_**  
 
 ```javascript
 // It checks variables you have defined as global
@@ -189,11 +198,13 @@ function fact(n) {
     return n * fact(n - 1);
 }
 ```  
-#### no-use-before-define: 2  
+
+================================
+### no-use-before-define: 2  
 
 Không được sử dụng các hàm, biến khi chưa định nghĩa.  
 
-* incorrect  
+* **_incorrect_**  
 ```javascript
  alert(a);
 var a = 10;
@@ -213,7 +224,7 @@ var b = 1;
 }
 ```  
 
-* correct  
+* **_correct_**  
 ```javascript
 var a;
 a = 10;
