@@ -116,6 +116,86 @@ if (true) {
 }
 ``` 
 
+#### no-undef-init: 1
+
+Không cần thiết phải gán giá trị lúc khởi tạo cho biến là `undifined`  
+
+* warning  
+
+```javascript
+var foo = undefined;
+let bar = undefined;
+``` 
+
+#### no-undefined: 2  
+
+Không được đặt tên biến là `undefined`.  
+
+Nếu muốn kiểm tra kiểu của biến là `undefined` thì nên sử dụng `typeof`.  
+
+Sử dụng `void` để khởi tạo giá trị cho `undefined` nếu cần thiết.  
+
+* incorrect  
+
+```javascript
+var foo = undefined;
+
+var undefined = "foo";
+
+if (foo === undefined) {
+    // ...
+}
+
+function foo(undefined) {
+    // ...
+}
+```   
+
+* correct  
+```javascript
+var foo = void 0;
+
+var Undefined = "foo";
+
+if (typeof foo === "undefined") {
+    // ...
+}
+
+global.undefined = "foo";
+```  
+
+#### no-unused-var: 2  
+
+Không được tồn tại các biến, hàm, tham số không được dùng đến trong code.  
+
+* incorrect  
+
+```javascript
+// It checks variables you have defined as global
+some_unused_var = 42;
+
+var x;
+
+// Write-only variables are not considered as used.
+var y = 10;
+y = 5;
+
+// A read for a modification of itself is not considered as used.
+var z = 0;
+z = z + 1;
+
+// By default, unused arguments cause warnings.
+(function(foo) {
+    return 5;
+})();
+
+// Unused recursive functions also cause warnings.
+function fact(n) {
+    if (n < 2) return 1;
+    return n * fact(n - 1);
+}
+```  
+
 ## Legacy  
 
 ## Errors  
