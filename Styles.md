@@ -217,6 +217,8 @@ function bar() {
 
 ### eol-last: 2  
 
+Phải có một dòng trống khi kết thúc file.  
+
 * **_incorrect_**  
 ```javascript
 
@@ -228,16 +230,30 @@ function bar() {
 ```  
 =============================
 
-### indent: [2, 4, { 'SwitchCase': 1, 'VariableDeclarator': 1 }]  
+### indent: [2, 4]  
+
+Mỗi `ident` sử dụng 4 `spaces`.  
+
+
 
 * **_incorrect_**  
 ```javascript
-
+if (a) {
+  b=c;
+  function foo(d) {
+    e=f;
+  }
+}
 ```  
 
 * **_correct_**  
 ```javascript
-
+if (a) {
+    b=c;
+    function foo(d) {
+        e=f;
+    }
+}
 ```  
 =============================
 
@@ -256,18 +272,34 @@ function bar() {
 
 ### keyword-spacing: [1, { 'before': true, 'after': true}]  
 
+Phải có khoảng trắng phía sau mỗi `keyword`.  
 * **_incorrect_**  
 ```javascript
-
+if(foo) {
+    //...
+} else if(bar) {
+    //...
+} else{
+    //...
+}
 ```  
 
 * **_correct_**  
 ```javascript
+if (foo) {
+    //...
+} else if (bar) {
+    //...
+} else {
+    //...
+}
 
 ```  
 =============================
 
 ### max-len: [2, 120, 4]  
+
+Mỗi dòng được phép sử dụng tối đa 120 kí tự. 1 `tab` bằng 4 `spaces`.
 * **_incorrect_**  
 ```javascript
 
@@ -280,63 +312,102 @@ function bar() {
 =============================
 
 ### max-statements-per-line: [2, { 'max': 1 }]  
+
+Mỗi dòng chỉ được phép có 1 câu lệnh.  
+
 * **_incorrect_**  
 ```javascript
-
+var bar; var baz;
+if (condition) { bar = 1; }
+for (var i = 0; i < length; ++i) { bar = 1; }
+switch (discriminant) { default: break; }
+function foo() { bar = 1; }
+var foo = function foo() { bar = 1; };
+(function foo() { bar = 1; })();
 ```  
 
 * **_correct_**  
 ```javascript
-
+var bar, baz;
+if (condition) bar = 1;
+for (var i = 0; i < length; ++i);
+switch (discriminant) { default: }
+function foo() { }
+var foo = function foo() { };
+(function foo() { })();
 ```  
 =============================
 
 ### new-cap: [2, { 'newIsCap': true }]  
 
+Tên khởi tạo phải bắt đầu bằng chữ in hoa.  
+
 * **_incorrect_**  
 ```javascript
-
+var friend = new person();
 ```  
 
 * **_correct_**  
 ```javascript
-
+var friend = new Person();
 ```  
 =============================
 
 ### new-parens: 2  
 
+Phải có dấu đóng mở ngoặc lúc khởi tạo object.  
+
 * **_incorrect_**  
 ```javascript
-
+var person = new Person;
 ```  
 
 * **_correct_**  
 ```javascript
-
+var person = new Person();
 ```  
 =============================
 
 ### newline-after-var: 2  
+
+Phải có dòng trống sau khi khai báo `var`.  
 * **_incorrect_**  
 ```javascript
-
+var greet = "hello,",
+    name = "world";
+console.log(greet, name);
 ```  
 
 * **_correct_**  
 ```javascript
+var greet = "hello,",
+    name = "world";
 
+console.log(greet, name);
 ```  
 =============================
 
 ### newline-before-return: 2  
+
+Phải có dòng trống trước khi `return`.  
 * **_incorrect_**  
 ```javascript
-
+function foo(bar) {
+    if (!bar) {
+        return;
+    }
+    return bar;
+}
 ```  
 
 * **_correct_**  
 ```javascript
+function foo(bar) {
+    if (!bar) {
+        return;
+    }
 
+    return bar;
+}
 ```  
 =============================
