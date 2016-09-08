@@ -392,16 +392,338 @@ function foo(bar) {
     }
 
     return bar;
+}  
+```  
+============================  
+  
+### no-lonely-if: 2  
+Không được sử dụng cấu trúc `if` lồng nhau nếu có thể sử dụng `esle if`.
+* **_incorrect_**  
+
+```javascript
+  if (condition) {
+    // ...
+} else {
+    if (anotherCondition) {
+        // ...
+    }
+}
+
+if (condition) {
+    // ...
+} else {
+    if (anotherCondition) {
+        // ...
+    } else {
+        // ...
+    }
 }
 ```  
-=============================
+*  **_correct_**  
+```javascript
+  if (condition) {
+    // ...
+} else if (anotherCondition) {
+    // ...
+}
 
+if (condition) {
+    // ...
+} else if (anotherCondition) {
+    // ...
+} else {
+    // ...
+}
 
-### 
-### 
-### 
-### 
-### 
-### 
-### 
-### 
+if (condition) {
+    // ...
+} else {
+    if (anotherCondition) {
+        // ...
+    }
+    doSomething();
+}
+```  
+============================  
+### no-mixed-spaces-and-tabs: 2  
+Không được dùng cả `space` và `tab` cùng lúc để ident.  
+
+* **_incorrect_**  
+```javascript
+  function add(x, y) {
+// --->..return x + y;
+
+      return x + y;
+}
+
+function main() {
+// --->var x = 5,
+// --->....y = 7;
+
+    var x = 5,
+        y = 7;
+}
+```  
+*  **_correct_**  
+```javascript
+  function add(x, y) {
+// --->return x + y;
+    return x + y;
+}
+```  
+============================  
+### no-multiple-empty-lines: 1  
+Không nên để nhiều dòng trống.  
+
+============================  
+### no-nested-ternary: 2  
+Không được sử dụng toán tử 3 ngôi lồng nhau. Nên sử dụng `if else` để thay thế.  
+
+* **_incorrect_**  
+```javascript
+ var thing = foo ? bar : baz === qux ? quxx : foobar;
+
+foo ? baz === qux ? quxx() : foobar() : bar();
+```  
+*  **_correct_**  
+```javascript
+var thing = foo ? bar : foobar;
+
+var thing;
+
+if (foo) {
+  thing = bar;
+} else if (baz === qux) {
+  thing = quxx;
+} else {
+  thing = foobar;
+}
+```  
+============================  
+### no-new-object: 1  
+
+Tránh sử dụng `Object` constructor.  
+
+* **_incorrect_**  
+```javascript
+var myObject = new Object();
+var myObject = new Object;
+```  
+*  **_correct_**  
+```javascript
+var myObject = new CustomObject();
+var myObject = {};
+```  
+============================  
+### no-spaced-func: 1  
+Không được có khoảng trắng giữa tên hàm và dấu mở ngoặc lúc gọi hàm.  
+
+* **_incorrect_**  
+```javascript
+fn ()
+fn
+()
+```  
+*  **_correct_**  
+```javascript
+  fn()
+```  
+============================  
+### no-trailing-spaces: 2  
+Không được có khoẳng trắng khi kết thúc file.
+
+* **_incorrect_**  
+```javascript
+var foo = 0;//•••••
+var baz = 5;//••
+//•••••
+```  
+*  **_correct_**  
+```javascript
+var foo = 0;
+var baz = 5;
+```  
+============================  
+### no-underscore-dangle: 1  
+Tránh sử dụng dấu gạch dưới `_` lúc định danh.
+
+* **_incorrect_**  
+```javascript
+var foo_;
+var __proto__ = {};
+foo._bar();
+```  
+*  **_correct_**  
+```javascript
+var _ = require('underscore');
+var obj = _.contains(items, item);
+obj.__proto__ = {};
+var file = __filename;
+```  
+============================  
+### no-spaced-func: 1  
+
+* **_incorrect_**  
+```javascript
+  
+```  
+*  **_correct_**  
+```javascript
+  
+```  
+============================  
+### no-unneeded-ternary: 1  
+
+* **_incorrect_**  
+```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### no-whitespace-before-property: 1  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### object-curly-spacing: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### one-var-declaration-per-line: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### padded-blocks: 1  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### quote-props: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### semi-spacing: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### semi: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### space-before-blocks: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### space-before-function-paren: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### space-in-parens: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### space-infix-ops: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### space-unary-ops: 2  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+### wrap-regex  
+
+* **_incorrect_**  
+ ```javascript
+  
+```  
+*  **_correct_**  
+ ```javascript
+  
+```  
+============================  
+
