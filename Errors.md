@@ -383,26 +383,232 @@ function foo() {
 }
 ``` 
 ###  no-inner-declarations: 2  
-* **_incorrect_**  
+
+Không nên định nghĩa các `function` hoặc `variable` trong `nested block`.
+* **_warning_**  
+```javascript  
+if (test) {
+    function doSomething() { }
+}
+
+function doSomethingElse() {
+    if (test) {
+        function doAnotherThing() { }
+    }
+}
+``` 
 * **_correct_**   
+
+```javascript  
+function doSomething() { }
+
+function doSomethingElse() {
+    function doAnotherThing() { }
+}
+
+if (test) {
+    asyncCall(id, function (err, data) { });
+}
+
+var fn;
+if (test) {
+    fn = function fnExpression() { };
+}
+``` 
+
+
 ###  no-invalid-regexp: 2  
+
+Không được sử dụng các regular expression trong RegExp constructors.  
 * **_incorrect_**  
+
+```javascript  
+RegExp('[')
+
+RegExp('.', 'z')
+
+new RegExp('\\')
+``` 
 * **_correct_**   
-###  no-negated-in-lhs: 1  
+
+```javascript  
+RegExp('.')
+
+new RegExp
+
+this.RegExp('[')
+``` 
+###  no-regex-spaces: 2 
+
+Không được cách nhiều hơn 1 `space` giữa các từ trong `regular expression`. 
 * **_incorrect_**  
+```javascript  
+var re = /foo   bar/;
+var re = new RegExp("foo   bar");
+``` 
 * **_correct_**   
-###  no-regex-spaces: 2  
-* **_incorrect_**  
-* **_correct_**   
+
+```javascript  
+var re = /foo {3}bar/;
+var re = new RegExp("foo {3}bar");
+``` 
 ###  no-sparse-arrays: 2  
-* **_incorrect_**  
+Không được để thừa các dấu phẩy trong mảng.  
+* **_incorrect_** 
+
+```javascript  
+var items = [,];
+var colors = [ "red",, "blue" ];
+```  
 * **_correct_**   
+
+```javascript  
+var items = [];
+var items = new Array(23);
+
+// trailing comma (after the last element) is not a problem
+var colors = [ "red", "blue", ];
+``` 
 ###  no-unreachable: 2  
+
+Không được viết code ở sau các câu lệnh `return`, `throw`, `continue`, `break`. Vì các code này sẽ không được chạy, dễ gây lỗi.  
 * **_incorrect_**  
+
+```javascript  
+function foo() {
+    return true;
+    console.log("done");
+}
+
+function bar() {
+    throw new Error("Oops!");
+    console.log("done");
+}
+
+while(value) {
+    break;
+    console.log("done");
+}
+
+throw new Error("Oops!");
+console.log("done");
+
+function baz() {
+    if (Math.random() < 0.5) {
+        return;
+    } else {
+        throw new Error();
+    }
+    console.log("done");
+}
+
+for (;;) {}
+console.log("done");
+``` 
 * **_correct_**   
+
+```javascript  
+function foo() {
+    return bar();
+    function bar() {
+        return 1;
+    }
+}
+
+function bar() {
+    return x;
+    var x;
+}
+
+switch (foo) {
+    case 1:
+        break;
+        var x;
+}
+``` 
 ###  use-isnan: 2  
+
+Sử dụng hàm `isNaN` thay cho `NaN`.  
 * **_incorrect_**  
+
+```javascript  
+if (foo == NaN) {
+    // ...
+}
+
+if (foo != NaN) {
+    // ...
+}
+``` 
 * **_correct_**   
+
+```javascript  
+if (isNaN(foo)) {
+    // ...
+}
+
+if (!isNaN(foo)) {
+    // ...
+}
+``` 
 ###  valid-typeof  
+
+Phải viết đúng tên các kiểu khi sử dụng `typeof`. Chú ý chính tả.
 * **_incorrect_**  
+
+```javascript  
+typeof foo === "strnig"
+typeof foo == "undefimed"
+typeof bar != "nunber"
+typeof bar !== "fucntion"
+``` 
 * **_correct_**   
+
+```javascript  
+typeof foo === "string"
+typeof bar == "undefined"
+typeof foo === baz
+typeof bar === typeof qux
+``` 
+
+###  no-unexpected-multiline: 1
+
+Tránh viết các câu lệnh trên nhiều dòng.  
+
+**_warning_**
+```javascript  
+var foo = bar
+(1 || 2).baz();
+
+var hello = 'world'
+[1, 2, 3].forEach(addNumber);
+
+let x = function() {}
+`hello`
+
+let x = function() {}
+x
+`hello`
+``` 
+
+**_correct_**
+
+```javascript  
+var foo = bar;
+(1 || 2).baz();
+
+var foo = bar
+;(1 || 2).baz()
+
+var hello = 'world';
+[1, 2, 3].forEach(addNumber);
+
+var hello = 'world'
+void [1, 2, 3].forEach(addNumber);
+
+let x = function() {};
+`hello`
+
+let tag = function() {}
+tag `hello`
+``` 
