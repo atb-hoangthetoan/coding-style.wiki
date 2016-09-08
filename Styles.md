@@ -661,73 +661,167 @@ import {foo} from 'bar';
 ```  
 ============================  
 ### one-var-declaration-per-line: 2  
+Các biến không được phép khởi tạo trên cùng một dòng trong câu lệnh var. Phải xuống dòng khi khai báo biến mới.
 
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+var a, b;
+let a, b = 0;
+const a = 0, b = 0;
 ```  
 *  **_correct_**  
- ```javascript
-  
+```javascript
+var a,
+    b;
+
+let a,
+    b = 0;
 ```  
 ============================  
 ### padded-blocks: 1  
 
+Không nên có dòng trắng trong các block.  
+
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+if (a) {
+
+    b();
+
+}
+
+if (a)
+{
+
+    b();
+
+}
+
+if (a) {
+
+    // comment
+    b();
+
+}
 ```  
-*  **_correct_**  
- ```javascript
-  
+*  **_correct_**   
+
+```javascript
+if (a) {
+    b();
+}
+
+if (a) { b(); }
+
+if (a)
+{
+    b();
+}
+
+if (a) {
+
+    b();
+}
 ```  
 ============================  
 ### quote-props: 2  
 
+Phải có nháy kép khi khai báo `property`.
+
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+var object1 = {
+    property: true
+};
+
 ```  
 *  **_correct_**  
- ```javascript
-  
+```javascript
+var object2 = {
+    "property": true
+};
 ```  
 ============================  
 ### semi-spacing: 2  
-
+Phải có khoảng trắng phía sau dấu `;` nhưng không được có khoảng trắng ở phía trước.
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+var foo ;
+var foo;var bar;
+throw new Error("error") ;
+while (a) { break ; }
+for (i = 0 ; i < 10 ; i++) {}
+for (i = 0;i < 10;i++) {}
 ```  
 *  **_correct_**  
- ```javascript
-  
+
+```javascript
+var foo;
+var foo; var bar;
+throw new Error("error");
+while (a) { break; }
+for (i = 0; i < 10; i++) {}
+for (;;) {}
+if (true) {;}
+;foo();
 ```  
 ============================  
 ### semi: 2  
-
+Bắt buộc phải có dấu `;` cuối mỗi câu lệnh.  
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+ var name = "ESLint"
+
+object.method = function() {
+    // ...
+}
 ```  
 *  **_correct_**  
- ```javascript
-  
+```javascript
+ var name = "ESLint";
+
+object.method = function() {
+    // ...
+};
 ```  
 ============================  
 ### space-before-blocks: 2  
 
+Luôn phải có khoảng trắng trước mỗi `block`.
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+  if (a){
+    b();
+}
+
+function a(){}
+
+for (;;){
+    b();
+}
+
+try{} catch(a){}
+
+class Foo{
+  constructor(){}
+}
 ```  
 *  **_correct_**  
- ```javascript
-  
+```javascript
+ if (a) {
+    b();
+}
+
+function a() {}
+
+for (;;) {
+    b();
+}
+
+try {} catch(a) {}
 ```  
 ============================  
 ### space-before-function-paren: 2  
-
 * **_incorrect_**  
  ```javascript
   
@@ -738,47 +832,84 @@ import {foo} from 'bar';
 ```  
 ============================  
 ### space-in-parens: 2  
+Không được có khoảng trắng phía trước dấu đóng ngoặc và phía sau dấu mở ngoặc.  
 
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+foo( 'bar');
+foo('bar' );
+foo( 'bar' );
+
+var foo = ( 1 + 2 ) * 3;
+( function () { return 'bar'; }() );
 ```  
 *  **_correct_**  
- ```javascript
-  
+```javascript
+foo();
+foo('bar');
+var foo = (1 + 2) * 3;
+(function () { return 'bar'; }());
 ```  
 ============================  
 ### space-infix-ops: 2  
+Phải có khoảng trắng giữa các toán hạng và các toán tử.   
 
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+a+b
+
+a+ b
+
+a +b
+
+a?b:c
+
+const a={b:1};
+
+var {a=0}=bar;
+
+function foo(a=0) { }
 ```  
 *  **_correct_**  
- ```javascript
-  
+```javascript
+ a + b
+
+a       + b
+
+a ? b : c
+
+const a = {b:1};
+
+var {a = 0} = bar;
+
+function foo(a = 0) { }
 ```  
 ============================  
 ### space-unary-ops: 2  
 
 * **_incorrect_**  
- ```javascript
+```javascript
   
 ```  
 *  **_correct_**  
- ```javascript
+```javascript
   
 ```  
 ============================  
 ### wrap-regex  
+Phải có dấu `(` `)` để ngăn cách regular expression với các thành phần khác.  
 
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+ function a() {
+    return /foo/.test("bar");
+}
 ```  
 *  **_correct_**  
- ```javascript
-  
+```javascript
+ function a() {
+    return (/foo/).test("bar");
+}
 ```  
 ============================  
 
