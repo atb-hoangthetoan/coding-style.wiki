@@ -142,68 +142,245 @@ var foo = {
 ```  
 
 ### no-duplicate-case: 2  
-* **_incorrect_**  
-```javascript  
 
+Không được có 2 điều kiện `case` giống nhau trong một cấu trúc `switch case`.  
+
+* **_incorrect_**  
+
+```javascript  
+var a = 1,
+    one = 1;
+
+switch (a) {
+    case 1:
+        break;
+    case 2:
+        break;
+    case 1:         // duplicate test expression
+        break;
+    default:
+        break;
+}
+
+switch (a) {
+    case one:
+        break;
+    case 2:
+        break;
+    case one:         // duplicate test expression
+        break;
+    default:
+        break;
+}
+
+switch (a) {
+    case "1":
+        break;
+    case "2":
+        break;
+    case "1":         // duplicate test expression
+        break;
+    default:
+        break;
+}
 ``` 
 * **_correct_**   
 ```javascript  
+var a = 1,
+    one = 1;
 
+switch (a) {
+    case 1:
+        break;
+    case 2:
+        break;
+    case 3:
+        break;
+    default:
+        break;
+}
+
+switch (a) {
+    case one:
+        break;
+    case 2:
+        break;
+    case 3:
+        break;
+    default:
+        break;
+}
+
+switch (a) {
+    case "1":
+        break;
+    case "2":
+        break;
+    case "3":
+        break;
+    default:
+        break;
+}
 ```  
   
 ###  no-empty-character-class: 1  
+
+Không được để trống `character classes` trong `regular expression`.  
+
 * **_incorrect_**  
 ```javascript  
-
+/^abc[]/.test("abcdefg"); // false
+"abcdefg".match(/^abc[]/); // null
 ``` 
 * **_correct_**   
 ```javascript  
+/^abc/.test("abcdefg"); // true
+"abcdefg".match(/^abc/); // ["abc"]
 
+/^abc[a-z]/.test("abcdefg"); // true
+"abcdefg".match(/^abc[a-z]/); // ["abcd"]
 ``` 
 ###  no-empty: 2  
+Không được có `block` rỗng.
 * **_incorrect_**  
 ```javascript  
+if (foo) {
+}
 
+while (foo) {
+}
+
+switch(foo) {
+}
+
+try {
+    doSomething();
+} catch(ex) {
+
+} finally {
+
+}
 ``` 
 * **_correct_**   
 ```javascript  
+if (foo) {
+    // empty
+}
 
+while (foo) {
+    /* empty */
+}
+
+try {
+    doSomething();
+} catch (ex) {
+    // continue regardless of error
+}
+
+try {
+    doSomething();
+} finally {
+    /* continue regardless of error */
+}
 ``` 
 ###  no-ex-assign: 2  
+
+Không được gán giá trị cho tham số trong `catch` clauses.
 * **_incorrect_**  
 ```javascript  
-
+try {
+    // code
+} catch (e) {
+    e = 10;
+}
 ``` 
 * **_correct_**  
 ```javascript  
-
+try {
+    // code
+} catch (e) {
+    var foo = 10;
+}
 ```  
 ###  no-extra-boolean-cast: 2  
+Không tử dụng các toán tử boolean không có ý nghĩa hoặc không cần thiết.  
+
 * **_incorrect_**  
 ```javascript  
+var foo = !!!bar;
 
+var foo = !!bar ? baz : bat;
+
+var foo = Boolean(!!bar);
+
+var foo = new Boolean(!!bar);
+
+if (!!foo) {
+    // ...
+}
+
+if (Boolean(foo)) {
+    // ...
+}
+
+while (!!foo) {
+    // ...
+}
+
+do {
+    // ...
+} while (Boolean(foo));
+
+for (; !!foo; ) {
+    // ...
+}
 ``` 
 * **_correct_**  
 ```javascript  
+var foo = !!bar;
+var foo = Boolean(bar);
 
+function foo() {
+    return !!bar;
+}
+
+var foo = bar ? !!baz : !!bat;
 ```  
 ###  no-extra-semi: 2  
+Không sử dụng các dấu chấm phấy không cần thiết.  
+
 * **_incorrect_**  
 ```javascript  
-
+var x = 5;;
 ``` 
 * **_correct_**   
 ```javascript  
-
+var x = 5;
 ``` 
 ###  no-func-assign: 2  
+
+Không được gán giá trị cho các `function`.  
 * **_incorrect_**  
 ```javascript  
+function foo() {}
+foo = bar;
 
+function foo() {
+    foo = bar;
+}
 ``` 
 * **_correct_**   
 ```javascript  
+var foo = function () {}
+foo = bar;
 
+function foo(foo) { // `foo` is shadowed.
+    foo = bar;
+}
+
+function foo() {
+    var foo = bar;  // `foo` is shadowed.
+}
 ``` 
 ###  no-inner-declarations: 2  
 * **_incorrect_**  
