@@ -560,49 +560,104 @@ var obj = _.contains(items, item);
 obj.__proto__ = {};
 var file = __filename;
 ```  
-============================  
-### no-spaced-func: 1  
 
-* **_incorrect_**  
-```javascript
-  
-```  
-*  **_correct_**  
-```javascript
-  
-```  
+
 ============================  
 ### no-unneeded-ternary: 1  
+Tránh sử dụng toán tử 3 ngôi nếu không cần thiết.  
 
 * **_incorrect_**  
 ```javascript
-  
+// Bad
+var isYes = answer === 1 ? true : false;
+
+// Good
+var isYes = answer === 1;
+
+
+// Bad
+var isNo = answer === 1 ? false : true;
+
+// Good
+var isNo = answer !== 1;  
+
+// Bad
+var foo = bar ? bar : 1;
+
+// Good
+var foo = bar || 1;
 ```  
-*  **_correct_**  
- ```javascript
-  
-```  
+
 ============================  
 ### no-whitespace-before-property: 1  
 
-* **_incorrect_**  
- ```javascript
-  
-```  
-*  **_correct_**  
- ```javascript
-  
-```  
-============================  
-### object-curly-spacing: 2  
+Không nên có các khoảng trước hoặc sau các dấu chấm hay dấu mở đóng ngoặc nếu chúng ở trên cùng một dòng.  
 
 * **_incorrect_**  
- ```javascript
-  
+```javascript
+foo [bar]
+
+foo. bar
+
+foo .bar
+
+foo. bar. baz
+
+foo. bar()
+  .baz()
+
+foo
+  .bar(). baz()
 ```  
 *  **_correct_**  
- ```javascript
-  
+```javascript
+foo.bar
+
+foo[bar]
+
+foo[ bar ]
+
+foo.bar.baz
+
+foo
+  .bar().baz()
+
+foo
+  .bar()
+  .baz()
+
+foo.
+  bar().
+  baz()
+```  
+
+============================  
+### object-curly-spacing: 2   
+Không được khoảng trắng sau dấu mở ngoặc hoặc trước dấu đóng ngoặc trong các câu lệnh `import`, `export`, `array`, `object`.  
+
+* **_incorrect_**  
+```javascript
+var obj = { 'foo': 'bar' };
+var obj = {'foo': 'bar' };
+var obj = { baz: {'foo': 'qux'}, bar};
+var obj = {baz: { 'foo': 'qux'}, bar};
+var {x } = y;
+import { foo } from 'bar';
+```  
+*  **_correct_**  
+```javascript
+var obj = {'foo': 'bar'};
+var obj = {'foo': {'bar': 'baz'}, 'qux': 'quxx'};
+var obj = {
+  'foo': 'bar'
+};
+var obj = {'foo': 'bar'
+};
+var obj = {
+  'foo':'bar'};
+var obj = {};
+var {x} = y;
+import {foo} from 'bar';
 ```  
 ============================  
 ### one-var-declaration-per-line: 2  
