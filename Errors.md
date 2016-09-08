@@ -142,16 +142,90 @@ var foo = {
 ```  
 
 ### no-duplicate-case: 2  
-###  
-###  
-###  
-###  
-###  
-###  
-###  
-###  
-###  
-###  
-###  
-###  
-###  
+* **_incorrect_**  
+```javascript  
+
+``` 
+* **_correct_**   
+```javascript  
+
+```  
+  
+###  no-empty-character-class: 1  
+* **_incorrect_**  
+```javascript  
+
+``` 
+* **_correct_**   
+```javascript  
+
+``` 
+###  no-empty: 2  
+* **_incorrect_**  
+```javascript  
+
+``` 
+* **_correct_**   
+```javascript  
+
+``` 
+###  no-ex-assign: 2  
+* **_incorrect_**  
+```javascript  
+
+``` 
+* **_correct_**  
+```javascript  
+
+```  
+###  no-extra-boolean-cast: 2  
+* **_incorrect_**  
+```javascript  
+
+``` 
+* **_correct_**  
+```javascript  
+
+```  
+###  no-extra-semi: 2  
+* **_incorrect_**  
+```javascript  
+
+``` 
+* **_correct_**   
+```javascript  
+
+``` 
+###  no-func-assign: 2  
+* **_incorrect_**  
+```javascript  
+
+``` 
+* **_correct_**   
+```javascript  
+
+``` 
+###  no-inner-declarations: 2  
+* **_incorrect_**  
+* **_correct_**   
+###  no-invalid-regexp: 2  
+* **_incorrect_**  
+* **_correct_**   
+###  no-negated-in-lhs: 1  
+* **_incorrect_**  
+* **_correct_**   
+###  no-regex-spaces: 2  
+* **_incorrect_**  
+* **_correct_**   
+###  no-sparse-arrays: 2  
+* **_incorrect_**  
+* **_correct_**   
+###  no-unreachable: 2  
+* **_incorrect_**  
+* **_correct_**   
+###  use-isnan: 2  
+* **_incorrect_**  
+* **_correct_**   
+###  valid-typeof  
+* **_incorrect_**  
+* **_correct_**   
