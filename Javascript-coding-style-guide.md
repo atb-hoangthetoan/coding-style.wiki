@@ -11,5 +11,5 @@
 ### [Legacy](https://github.com/atb-hoangthetoan/coding-style/wiki/Legacy)  
 ### [Errors](https://github.com/atb-hoangthetoan/coding-style/wiki/Errors)
 ### [Styles](https://github.com/atb-hoangthetoan/coding-style/wiki/Styles)  
-### [Best Practices](https://github.com/atb-hoangthetoan/coding-style/wiki/)
+### [Best Practices](https://github.com/atb-hoangthetoan/coding-style/wiki/Best-Practices)
   
