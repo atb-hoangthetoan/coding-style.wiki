@@ -872,47 +872,73 @@ for (let i=10; i; i--) {
 
 ==============================
 ### no-magic-numbers: 2
+Không được sử dụng `magic number`.  
+
 
  - ***incorrect***  
  
 ```javascript
-
+var dutyFreePrice = 100,
+    finalPrice = dutyFreePrice + (dutyFreePrice * 0.25);
 ```
    
  -  ***correct***  
 
 ```javascript
+var TAX = 0.25;
 
+var dutyFreePrice = 100,
+    finalPrice = dutyFreePrice + (dutyFreePrice * TAX);
 ```
 
 ==============================
 ### no-multi-spaces: 2
+Không được có nhiều hơn 1 `space` gi ữa các kí tự.  
 
  - ***incorrect***  
  
 ```javascript
+var a =  1;
 
+if(foo   === "bar") {}
+
+a <<  b
+
+var arr = [1,  2];
+
+a ?  b: c
 ```
    
  -  ***correct***  
 
 ```javascript
+var a = 1;
 
+if(foo === "bar") {}
+
+a << b
+
+var arr = [1, 2];
+
+a ? b: c
 ```
 
 ==============================
 ### no-multi-str: 2
+Không được có `multiline string`. Việc này thường xảy ra khi có kí tự `\` trước khi xuống dòng.  
 
  - ***incorrect***  
  
 ```javascript
-
+var x = "Line 1 \
+         Line 2";
 ```
    
  -  ***correct***  
 
 ```javascript
-
+var x = "Line 1\n" +
+        "Line 2";
 ```
 
 ==============================
@@ -932,152 +958,223 @@ for (let i=10; i; i--) {
 
 ==============================
 ### no-new: 2
-
+ 
+ Lúc khởi tạo object bằng new cần phải được định nghĩa biến rõ ràng.  
+ 
  - ***incorrect***  
  
 ```javascript
-
+new Thing();
 ```
    
  -  ***correct***  
 
 ```javascript
+var thing = new Thing();
 
+Thing();
 ```
 
 ==============================
 ### no-new-func: 1
+Không nên sử dụng new khi khai báo function.  
 
  - ***incorrect***  
  
 ```javascript
-
+var x = new Function("a", "b", "return a + b");
+var x = Function("a", "b", "return a + b");
 ```
    
  -  ***correct***  
 
 ```javascript
-
+var x = function (a, b) {
+    return a + b;
+};
 ```
 
 ==============================
 ### no-new-wrappers: 1
 
+Không nên sử dụng `new` khi khởi tạo `String`, `Number`, `Boolean`.  
+
  - ***incorrect***  
  
 ```javascript
+var stringObject = new String("Hello world");
+var numberObject = new Number(33);
+var booleanObject = new Boolean(false);
 
+var stringObject = new String;
+var numberObject = new Number;
+var booleanObject = new Boolean;
 ```
    
  -  ***correct***  
 
 ```javascript
+var text = String(someValue);
+var num = Number(someValue);
 
+var object = new MyString();
 ```
 
 ==============================
 ### no-octal: 2
+Không được sử dụng hệ bát phân.  
 
  - ***incorrect***  
  
 ```javascript
-
+var num = 071;
+var result = 5 + 07;
 ```
    
  -  ***correct***  
 
 ```javascript
-
+var num  = "071";
 ```
 
 ==============================
 ### no-octal-escape: 1
+Không được sử dụng kí tự thoát (escape sequence) là hệ bát phân.  
 
  - ***incorrect***  
  
 ```javascript
-
+var foo = "Copyright \251";
 ```
    
  -  ***correct***  
 
 ```javascript
+var foo = "Copyright \u00A9";   // unicode
 
+var foo = "Copyright \xA9";     // hexadecimal
 ```
 
 ==============================
-### no-redeclare: 1
+### no-redeclare: 1  
+Không được khởi tạo lại một biến đã được khởi tạo trước đó trong cùng 1 scope.  
 
  - ***incorrect***  
  
 ```javascript
-
+var a = 3;
+var a = 10;
 ```
    
  -  ***correct***  
 
 ```javascript
-
+var a = 3;
+// ...
+a = 10;
 ```
 
 ==============================
 ### no-return-assign: 2
 
+
+Không gán gía trị lúc `return`.  
+
  - ***incorrect***  
  
 ```javascript
+function doSomething() {
+    return foo = bar + 2;
+}
 
+function doSomething() {
+    return foo += 2;
+}
+
+function doSomething() {
+    return (foo = bar + 2);
 ```
    
  -  ***correct***  
 
 ```javascript
+function doSomething() {
+    return foo == bar + 2;
+}
 
+function doSomething() {
+    return foo === bar + 2;
+}
 ```
 
 ==============================
 ### no-script-url: 2
+Không được sử dụng `script url` kiểu `javascript:`   
 
  - ***incorrect***  
  
 ```javascript
-
+location.href = "javascript:void(0)";
 ```
    
- -  ***correct***  
-
-```javascript
-
-```
 
 ==============================
 ### no-self-compare: 2
+Không được tự so sánh một biến với chính nó.  
 
  - ***incorrect***  
  
 ```javascript
-
+var x = 10;
+if (x === x) {
+    x = 20;
+}
 ```
    
- -  ***correct***  
-
-```javascript
-
-```
 
 ==============================
-### no-sequences: 1
+### no-sequences: 1  
+Không sử dụng dấu phấy như một toán tử. Nếu là `expression sequence` thì phải có đóng mở ngoặc.   
+Tham khảo [tại đây](http://eslint.org/docs/rules/no-sequences)
 
  - ***incorrect***  
  
 ```javascript
+foo = doSomething(), val;
 
+0, eval("doSomething();");
+
+do {} while (doSomething(), !!test);
+
+for (; doSomething(), !!test; );
+
+if (doSomething(), !!test);
+
+switch (val = foo(), val) {}
+
+while (val = foo(), val < 42);
+
+with (doSomething(), val) {}
 ```
    
  -  ***correct***  
 
 ```javascript
+foo = (doSomething(), val);
 
+(0, eval)("doSomething();");
+
+do {} while ((doSomething(), !!test));
+
+for (i = 0, j = 10; i < j; i++, j--);
+
+if ((doSomething(), !!test));
+
+switch ((val = foo(), val)) {}
+
+while ((val = foo(), val < 42));
+
+// with ((doSomething(), val)) {}
 ```
 
 ==============================
@@ -1112,182 +1209,227 @@ for (let i=10; i; i--) {
 
 ==============================
 ### no-unsafe-finally: 2
+Không được có `return`, `throw`, `break`, `continue` trong `finally`.   
 
  - ***incorrect***  
  
 ```javascript
+let foo = function() {
+    try {
+        return 1;
+    } catch(err) {
+        return 2;
+    } finally {
+        return 3;
+    }
+};
 
+let foo = function() {
+    try {
+        return 1;
+    } catch(err) {
+        return 2;
+    } finally {
+        throw new Error;
+    }
+};
 ```
    
  -  ***correct***  
 
 ```javascript
+let foo = function() {
+    try {
+        return 1;
+    } catch(err) {
+        return 2;
+    } finally {
+        console.log("hola!");
+    }
+};
 
+let foo = function() {
+    try {
+        return 1;
+    } catch(err) {
+        return 2;
+    } finally {
+        let a = function() {
+            return "hola!";
+        }
+    }
+};
 ```
 
 ==============================
 ### no-unused-expressions: 2
 
- - ***incorrect***  
- 
-```javascript
-
-```
-   
- -  ***correct***  
-
-```javascript
-
-```
+Không được có các biểu thức không được sử dụng. Tham khảo [tại đây](http://eslint.org/docs/rules/no-unused-expressions).
 
 ==============================
 ### no-unused-labels: 1
 
+Không nên có các `label` không được sử dụng.  
+
  - ***incorrect***  
  
 ```javascript
+A: var foo = 0;
 
+B: {
+    foo();
+}
+
+C:
+for (let i = 0; i < 10; ++i) {
+    foo();
+}
 ```
    
  -  ***correct***  
 
 ```javascript
+A: {
+    if (foo()) {
+        break A;
+    }
+    bar();
+}
 
+B:
+for (let i = 0; i < 10; ++i) {
+    if (foo()) {
+        break B;
+    }
+    bar();
+}
 ```
 
 ==============================
 ### no-useless-concat: 2
+Không được có các phép toán qúa đơn gianr, không mang nhiều ý nghĩa.  
 
  - ***incorrect***  
  
 ```javascript
-
+var a = `some` + `string`;
+var a = '1' + '0';
+var a = '1' + `0`;
+var a = `1` + '0';
+var a = `1` + `0`;
 ```
    
  -  ***correct***  
 
 ```javascript
-
+var c = a + b;
+var c = '1' + a;
+var a = 1 + '1';
+var c = 1 - 2;
+// when the string concatenation is multiline
+var c = "foo" +
+    "bar";
 ```
 
 ==============================
-### no-useless-escape: 1
+### no-with: 1  
+Không nên sử dụng cấu trúc `with`.
 
- - ***incorrect***  
+ - ***warning***  
  
 ```javascript
-
+with (point) {
+    r = Math.sqrt(x * x + y * y); // is r a member of point?
+}
 ```
    
  -  ***correct***  
 
 ```javascript
-
-```
-
-==============================
-### no-with: 1
-
- - ***incorrect***  
- 
-```javascript
-
-```
-   
- -  ***correct***  
-
-```javascript
-
+const r = ({x, y}) => Math.sqrt(x * x + y * y);
 ```
 
 ==============================
 ### radix: 1
 
- - ***incorrect***  
+Phải chú ý cơ số khi ép kiểu.  
+
+ - ***warning***  
  
 ```javascript
+var num = parseInt("071");
 
+var num = parseInt(someValue);
+
+var num = parseInt("071", "abc");
+
+var num = parseInt();
 ```
    
  -  ***correct***  
 
 ```javascript
+var num = parseInt("071", 10);
 
+var num = parseInt("071", 8);
+
+var num = parseFloat(someValue);
 ```
 
 ==============================
-### wrap-iife
+### wrap-iife: 2
+Biểu thức function phải có đóng mở ngoặc.  
 
  - ***incorrect***  
  
 ```javascript
-
+var x = function () { return { y: 1 };}(); // unwrapped
+var x = (function () { return { y: 1 };}()); // wrapped call expression
 ```
    
  -  ***correct***  
 
 ```javascript
-
+var x = (function () { return { y: 1 };})(); // wrapped function expression
 ```
 
 ==============================
-### yoda
+### yoda: 2
+Trong biểu thức so sánh, biến phải được đặt phía trước các gía trị.  
 
  - ***incorrect***  
  
 ```javascript
+if ("red" === color) {
+    // ...
+}
 
+if (true == flag) {
+    // ...
+}
+
+if (5 > count) {
+    // ...
+}
+
+if (-1 < str.indexOf(substr)) {
+    // ...
+}
+
+if (0 <= x && x < 1) {
+    // ...
+}
 ```
    
  -  ***correct***  
 
 ```javascript
+if (5 & value) {
+    // ...
+}
 
+if (value === "red") {
+    // ...
+}
 ```
 
-==============================
-### 
-
- - ***incorrect***  
- 
-```javascript
-
-```
-   
- -  ***correct***  
-
-```javascript
-
-```
-
-==============================
-### 
-
- - ***incorrect***  
- 
-```javascript
-
-```
-   
- -  ***correct***  
-
-```javascript
-
-```
-
-==============================
-### 
-
- - ***incorrect***  
- 
-```javascript
-
-```
-   
- -  ***correct***  
-
-```javascript
-
-```
-
-==============================
