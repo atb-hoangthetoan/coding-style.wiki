@@ -33,6 +33,8 @@ Mặc định khi chạy gulp command không có tham số, Gulp sẽ ngầm th�
 
 `$ gulp {task_name}`
 
+#### Chú ý: trong monipla task_name = compileSass
+
 ## Ví dụ  
 
 Cần viết task minify với mục đích minify các file Javascript.   
