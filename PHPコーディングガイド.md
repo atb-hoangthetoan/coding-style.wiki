@@ -201,9 +201,9 @@ class ClassName {
 
 ### 3.5. `abstract`, `final`, and `static`
 
-Khi được sử dụng, `abstract` và `final` phải được đặt trước phần khai báo visibility.
+abstractとfinalはアクセス修飾子の前に定義しなければなりません。
 
-Khi được sử dụng, `static` phải được đặt sau phần khai báo visibility.
+staticはアクセス修飾子の後に定義しなければなりません。  
 
 ```php
 <?php
@@ -220,13 +220,9 @@ abstract class ClassName {
 }
 ```
 
-### 3.6. Gọi Method và Function
+### 3.6. メソッド及び関数の呼び出し
 
-Khi gọi một method hay một function, không được phép có khoảng trắng giữa tên của method hay function và dấu mở ngoặc tròn.
-Không được phép có khoảng trắng sau dấu mở ngoặc tròn.
-Và không được phép có khoảng trắng trước dấu đóng ngoặc tròn.
-Trong danh sách argument, không được phép có khoảng trắng trước mỗi dấu phẩy,
-và phải có một khoảng trắng sau mỗi dấu phẩy.
+メソッドや関数の呼び出し時は、メソッドや関数名と開き括弧の間にスペースがあってはなりません。 また開き括弧の後や、閉じ括弧の前にスペースがあってもいけません。 引数リストの前にスペースがあってはなりませんが、各カンマの後に１スペースが必要です。
 
 ```php
 <?php
@@ -235,8 +231,8 @@ $foo->bar($arg1);
 Foo::bar($arg2, $arg3);
 ```
 
-Danh sách argument có thể được tách ra thành nhiều dòng, trong đó mỗi dòng theo sau được indent một lần.
-Khi làm như vậy thì argument đầu tiên phải được đặt trên một dòng mới, và mỗi dòng chỉ được phép chứa một argument.
+引数リストは、インデントにより揃えることで、複数行に分割しても構いません。 その際、最初の定義も次の行からはじめるものとし、１行に１つの引数を定義しなければなりません。
+
 
 ```php
 <?php
