@@ -78,14 +78,14 @@ use OtherVendor\OtherPackage\BazClass;
 ```
 
 
-3. Classes, Properties, và Methods
+3. クラス、プロパティ及びメソッド
 -----------------------------------
 
 Dấu mở ngoặc phải được viết cùng dòng với phần khai báo. Dấu đóng ngoặc phải được viết ở dòng sau của phần body.
 
-### 3.1. Extends và Implements
+### 3.1. ExtendsとImplements
 
-Từ khoá `extends` và `implements` phải được viết cùng dòng với tên class.
+extendsとimplementsは、クラス名と同じ行で定義されなけれなりません。
 
 ```php
 <?php
@@ -100,8 +100,7 @@ class ClassName extends ParentClass implements \ArrayAccess, \Countable {
 }
 ```
 
-Danh sách những interface được `implements` có thể được viết trên nhiều dòng, trong đó mỗi dòng theo sau được indent 1 lần.
-Khi thực hiện việc đó thì tên interface đầu tiên phải được đặt trên 1 dòng mới, và mỗi dòng chỉ được phép chứa tên 1 interface.
+implements定義は、インデントにより揃えることで、複数行に分割しても構いません。 その際、最初の定義も次の行からはじめるものとし、１行に１つのインターフェイスを定義しなければなりません。
 
 ```php
 <?php
@@ -120,17 +119,17 @@ class ClassName extends ParentClass implements
 }
 ```
 
-### 3.2. Properties
+### 3.2. プロパティ
 
-Tính Visibility phải được khai báo ở mọi properties.
+アクセス修飾子は、全てのプロパティに定義しなければなりません。
 
-Không được dùng từ khoá `var` để khai báo một property.
+プロパティ定義に、varは使用してはいけません。
 
-Trong một câu thì không được khai báo quá một property.
+ステートメントあたりに複数のプロパティ定義があってはなりません。
 
-Tên property không nên được prefix bởi dấu gạch dưới `_` để biểu thị tính protected hay private.
+プロパティ名に、protectedまたはprivateを示すためにシングルアンダースコアを使用すべきではありません。
 
-Khai báo property giống như sau.
+具体的なプロパティ定義は下記のようになります。
 
 ```php
 <?php
@@ -141,16 +140,17 @@ class ClassName {
 }
 ```
 
-### 3.3. Methods
+### 3.3. メソッド
 
-Tên Method phải được viết dưới dạng `camelCase`. Tham khảo cách viết camelCase tại [camelCase](https://en.wikipedia.org/wiki/CamelCase).
+メソッド名はcamelCase記法で定義しなければなりません。
 
-Tên Method không nên được prefix bởi dấu gạch dưới `_` để biểu thị tính protected hay private.
+アクセス修飾子は、全てのメソッドに定義しなければなりません。
 
-Khi khai báo tên method thì không được để một khoảng trắng ở phía sau tên method.
-Không được có khoảng trắng sau dấu mở ngoặc tròn, và không được có khoảng trắng phía trước dấu đóng ngoặc tròn.
+メソッド名に、protectedまたはprivateを示すためにシングルアンダースコアを使用すべきではありません。
 
-Khai báo một hàm giống như sau. Chú ý đến vị trí của dấu ngặc đơn, dấu phẩy, khoảng trắng và dấu ngoặc nhọn.
+メソッド名の後ろにスペースを使用してはいけません。 開き括弧は次の行に記述しなければなりません。また閉じ括弧は本文最後の次の行に記述しなければなりません。 開き括弧の後ろや、閉じ括弧の前にスペースがあってはいけません。
+
+メソッド定義は下記のようになります。 括弧、カンマ、スペースの位置に注意してください。
 
 ```php
 <?php
@@ -163,12 +163,11 @@ class ClassName {
 }
 ```
 
-### 3.4. Method Arguments
+### 3.4. メソッドの引数
 
-Trong danh sách argument (đối số) thì không được có khoảng trắng trước mỗi dấu phẩy, và phải có một khoảng trắng
-sau mỗi dấu phẩy.
+引数リストでは、それぞれのカンマの前にスペースがあってはいけません。 また各カンマの後ろには１スペースおかなければなりません。
 
-Những arguments của Method mà có giá trị mặc định phải được đặt ở cuối của danh sách argument.
+デフォルト値を持つ引数は、引数リストの最後に配置しなければなりません。
 
 ```php
 <?php
@@ -181,11 +180,9 @@ class ClassName {
 }
 ```
 
-Danh sách argument có thể được tách thành nhiều dòng, trong đó mỗi dòng theo sau được indent một lần.
-Khi làm vậy thì argument đầu tiên trong danh sách phải được đặt ở trên một dòng mới, và mỗi dòng chỉ được phép có một argument.
+引数リストは、インデントにより揃えることで、複数行に分割しても構いません。 その際、最初の定義も次の行からはじめるものとし、１行に１つの引数を定義しなければなりません。
 
-Khi mà danh sách argument được chia làm nhiều dòng, thì dấu đóng ngoặc tròn và dấu mở ngoặc nhọn phải được đặt cùng nhau
-trên một dòng, với một khoảng trắng ở giữa.
+引数リストを複数行の分割配置としている場合、閉じ括弧と開き中括弧の間にはスペースを含め同じ行に配置する必要があります。
 
 ```php
 <?php
@@ -202,7 +199,7 @@ class ClassName {
 }
 ```
 
-### 3.5. `abstract`, `final`, và `static`
+### 3.5. `abstract`, `final`, and `static`
 
 Khi được sử dụng, `abstract` và `final` phải được đặt trước phần khai báo visibility.
 
