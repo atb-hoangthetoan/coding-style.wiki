@@ -243,8 +243,8 @@ $foo->bar(
 );
 ```
 
-### 3.7. Constant
-Constants của class phải được viết hoa toàn bộ và sử dụng gạch dưới ngăn cách giữa các từ. Ví dụ:
+### 3.7. 定数
+クラス定数は総じてアンダースコア文字を区切り文字として大文字で定義しなければなりません。 例:  
 
 ```php
 <?php
@@ -255,25 +255,23 @@ class Foo {
     const DATE_APPROVED = '2016-09-05';
 }
 ```
-4. Control Structures
+4. 制御構造
 ---------------------
 
-Những quy tắc chung khi viết Control Structures bao gồm:
+制御構造の一般的なスタイルルールや下記の通りです。
 
-- Phải có một khoảng trắng sau control structure keyword
-- Không được có một khoảng trắng sau dấu mở ngoặc tròn
-- Không được có một khoảng trắng trước dấu đóng ngoặc tròn
-- Phải có một khoảng trắng sau đấu đóng ngoặc tròn và trước dấu mở ngoặc nhọn
-- Phần thân của structure phải được indent một lần
-- Dấu đóng ngoặc nhọn phải được đặt trên một dòng mới sau phần thân
+* 制御構造キーワードの後には１スペースを設けなければなりません。
+* 開き括弧の後にスペースを配置してはなりません。
+* 閉じ括弧の前にスペースを配置すべきではありません。
+* 開き括弧と閉じ中括弧の間にはスペースを挟まなければなりません。
+* 構造本文は１インデント下げなければなりません。
+* 閉じ括弧は構造本文の後に改行して配置しなければなりません。  
+各構造本文は、中括弧で囲わなければなりません。 これは構造の見え方を標準化し、追加実装等が発生した際のエラーを抑えます。
 
-Phần thân của mỗi structure phải được đặt trong dấu đóng mở ngoặc kép.
 
 ### 4.1. `if`, `elseif`, `else`
 
-Một `if` structure được viết như sau.
-Hãy chú ý đến vị trí của dấu ngoặc tròn, khoảng trắng, dấu ngoặc nhọn. `else` và `elseif` được đặt trên cùng một dòng
-với dấu đóng ngoặc nhọn của phần body phía trước.
+if制御について例えば下記のようになります。 括弧、スペースの位置に注意してください。elseやelseifの前後括弧は同じ行に配置されます。
 
 ```php
 <?php
@@ -286,15 +284,11 @@ if ($expr1) {
 }
 ```
 
-Từ khoá `elseif` nên được dùng thay cho `else if`, để mọi control keywords chỉ là một từ đơn.
-Chú ý, tránh sử dụng cấu trúc if else lồng nhau quá nhiều.
+全てのキーワードが１単語に見えるように、else ifではなくelseifを使うべきです。  
 
 ### 4.2. `switch`, `case`
 
-Một `switch` structure được viết như sau.
-Phần `case` phải được indent một lần so với `switch`, và `break` keyword (hay các keyword ngắt khác) phải được indent giống
-với phần thân của `case`.
-Phải có một comment kiểu như `// no break` nếu phần thân của `case` không trống, và được cố tình cho qua (không có break)
+switch制御は下記のようになります。 括弧、スペースの位置に注意してください。 case文はswitchからインデントし、break（またはその他の終端キーワード）は、case内本文と同じレベルのインデントで揃えなければなりません。 また意図的に処理スルーさせる場合は「// no break」等、コメントしなければなりません。  
 
 ```php
 <?php
@@ -319,19 +313,17 @@ switch ($expr) {
 
 ### 4.3. `while`, `do while`
 
-Chú ý: Hạn chế sử dụng cấu trúc `do while`, sử dụng `while do` hoặc làm cách khác nếu có thể.
+while文は下記のようになります。 括弧、スペースの位置に注意してください。
 
-Một câu lệnh `while` được viết như sau.
 
 ```php
 <?php
 while ($expr) {
     // structure body
 }
-```
+```  
 
-Tương tự như vậy, một câu lệnh `do while` được viết như sau.
-Hãy chú ý vào vị trí của dấu ngoặc tròn, khoảng trắng và dấu ngoặc nhọn.
+同様に、do while文は下記のようになります。 括弧、スペースの位置に注意してください。
 
 ```php
 <?php
@@ -372,25 +364,20 @@ try {
 ```
 
 5. Closures
------------
+-----------  
 
-Closures phải được định nghĩa mới một khoảng trắng phía sau keywork `function`, và một khoảng trắng ở phía trước cũng
-như phía sau của keywork `use`.
+クロージャは、functionキーワードの後にスペースを、useキーワードの前後にスペースが必要です。
 
-Dấu mở ngoặc ngọn phải được đặt ở cùng dòng, và dấu đóng ngoặc nhọn phải được đặt ở một dòng mời phía sau phần thân.
+開き括弧は同じ行に記述しなければなりません。また閉じ括弧は本文最後の次の行に記述しなければなりません。
 
-Không được phép có một khoảng trắng ở phía sau dấu mở ngoặc tròn của phần khai báo danh sách argument hay variable,
-và không được phép có một khoảng trắng ở phía trước dấu đóng ngoặc tròn của phần khai báo danh sách argument hay variable.
+引数または変数リストの開き括弧の後にスペースがあってはなりません。 また閉じ括弧の前にスペースがあってもなりません。
 
-Trong danh sách arugment hay variable, không được phép có khoảng trắng trước mỗi dấu phẩy, và phải có một khoảng trắng
-phía sau mỗi dấu phẩy.
+引数または変数リストの前にスペースがあってはなりませんが、各カンマの後に１スペースが必要です。
 
-Arguments của Closure mà có giá trị mặc định thì phải được đặt ở cuối của danh sách argument.
+デフォルト値を持つ引数は、引数リストの最後に配置しなければなりません。
 
-Cách định nghĩa một closure trông như sau.
+クロージャ定義は下記のようになります。 括弧、スペースの位置に注意してください。
 
-A closure declaration looks like the following.
-Hãy chú ý vào vị trí của dấu ngoặc tròn, dấu phẩy, khoảng trắng và dấu ngoặc nhọn.
 
 ```php
 <?php
@@ -403,14 +390,11 @@ $closureWithArgsAndVars = function ($arg1, $arg2) use ($var1, $var2) {
 };
 ```
 
-Danh sách argument và danh sách variable có thể được tách ra làm nhiều dòng, trong đó mỗi dòng theo sau được indent
-một lần. Khi làm như vậy thì argument hay variable đầu tiên phải được đặt ở trên một dòng mới, và mỗi dòng chỉ được phép
-chứa một argument hay một variable.
+引数または変数リストは、インデントにより揃えることで、複数行に分割しても構いません。 その際、最初の定義も次の行からはじめるものとし、１行に１つの引数または変数を定義しなければなりません。
 
-Khi mà kết thúc của danh sách (kể cả arguments hay variables) được chia thành nhiều dòng,
-thì dấu đóng ngoặc tròn và dấu mở ngoặc nhọn phải được đặt cùng nhau trên một dòng, với một khoảng trắng ở giữa.
+引数または変数リストを複数行の分割配置としている場合、閉じ括弧と開き中括弧の間にはスペースを含め同じ行に配置する必要があります。
 
-Dưới đây là những ví dụ về các closures có và không có danh sách argument hay variable được chia thành nhiều dòng.
+引数リストが無く、及び変数リストが複数行に渡る場合のクロージャ実装は下記のようになります。
 
 ```php
 <?php
@@ -459,8 +443,7 @@ $shortArgs_longVars = function ($arg) use (
 };
 ```
 
-Chú ý rằng những quy tắc trên còn được áp dụng khi một closure được sử dụng trục tiếp như một argument trong một lời gọi
-hàm hay method.
+引数として、クロージャが関数またはメソッドに直接使用される場合もまた、ルールが適用されることに注意してください。  
 
 ```php
 <?php
